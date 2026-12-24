@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+checkpoints/
+results/
+anchors/anchors_imagenetc_*.pt

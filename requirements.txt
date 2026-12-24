@@ -1,0 +1,9 @@
+# Tested with Python 3.9 and CUDA 12.8.
+# Install the torch / torchvision build matching your CUDA version from https://pytorch.org.
+torch==2.8.0
+torchvision==0.23.0
+timm==1.0.9
+numpy==1.24.4
+robustbench @ git+https://github.com/RobustBench/robustbench.git@v1.1
+# robustbench imports pkg_resources, which setuptools removed in version 81
+setuptools<81
