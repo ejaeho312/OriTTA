@@ -6,6 +6,10 @@ ICLR 2027.
 Jaeho Hwang, Yujin Oh, Juhyeon Shin, Juhye Lee, Sungroh Yoon\*, Uiwon Hwang\*
 (\*corresponding authors)
 
+<p align="center">
+  <img src="assets/overview.png" alt="Overview of OriTTA: (a) construction, (b) adaptation, (c) stabilization" width="100%">
+</p>
+
 OriTTA adapts a pretrained classifier on an unlabeled test stream at batch size 1. It builds a
 frame from the source classifier and one synthetic prototype (anchor) per class, adapts the
 normalization affines with losses on a feature's angle, radius and class position in that frame,
