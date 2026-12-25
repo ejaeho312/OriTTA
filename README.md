@@ -109,11 +109,6 @@ Tables 27 and 28 combine these flags in a single setting. The SGD rate of Table 
 selected on IN-RN50 at batch size 1. Under SGD the rate absorbs the scale of the objective, so
 it has to be chosen again for every other setting (Appendix D.1).
 
-### Not included in this release
-
-The ImageNet-Sketch loader (Table 5), the mixed stream (Table 6) and the standard-frame rows of
-Tables 27 and 28, which also use the uncentered classifier rows, are not part of this code.
-
 ## Geometry of the source models
 
     python analysis/geometry_check.py
