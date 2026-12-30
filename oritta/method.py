@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import math
-from typing import Dict, List, Optional
+from typing import Dict, Optional
 
 import torch
 import torch.nn as nn
@@ -76,9 +76,6 @@ class OriTTA(nn.Module):
             self.delta = cfg.radial_slack * float(dd.min(dim=1).values.median())
         self.r = min(self.K - 1, D)
         self.cone_slope = cfg.cone_c * (self.r ** 0.5)
-        print(f"[frame]  origin={cfg.origin}  lambda={lam:g}  |omega|={float(omega.norm()):.3f}  "
-              f"s={self.s:.3f}  delta={self.delta:.3f}  r={self.r}  kappa={self.cone_slope:.3f}  "
-              f"projection={'on' if cfg.project else 'off'}")
 
         # ---- state ----
         self.qstate = self._new_qstate()
