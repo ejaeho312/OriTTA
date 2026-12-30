@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import math
-from collections import deque
 from typing import Dict, List, Optional
 
 import torch
@@ -105,9 +104,6 @@ class OriTTA(nn.Module):
         self.last_region: Optional[Region] = None
         self._run_correct = 0
         self._run_total = 0
-        self._acc_window: deque = deque(maxlen=1000)
-        self._rel_n = 0
-        self._rel_tot = 0
 
     # ---------------------------------------------------------------------
     def _make_optimizer(self):
@@ -186,8 +182,6 @@ class OriTTA(nn.Module):
         region = reliable_region(self._feat, pred, self.frame, self.cone_slope, cfg.t_min,
                                  self.qstate)
         self.last_region = region
-        self._rel_n += int(region.mask.sum().item())
-        self._rel_tot += int(region.mask.numel())
 
         loss = logits.new_zeros(())
         if cfg.w_ang > 0 and region.mask.sum() > 0:
@@ -237,23 +231,15 @@ class OriTTA(nn.Module):
     # ---------------------------------------------------------------------
     def _log(self) -> None:
         acc = self._run_correct / self._run_total if self._run_total else 0.0
-        wacc = sum(self._acc_window) / len(self._acc_window) if self._acc_window else 0.0
-        rel = self._rel_n / self._rel_tot if self._rel_tot else 0.0
-        self._rel_n = self._rel_tot = 0
-        b = self._bank_stats
-        bank = (f"  bank[n={b['n']} share={b['share']:.3f} acc={b['acc']:.3f}]" if b else "")
         nres = self.detector.n_resets if self.detector is not None else 0
-        print(f"  [oritta] step {self.step:>6d}  acc={acc:.4f}({self._run_total})  wacc={wacc:.3f}"
-              f"  reliable={rel:.3f}{bank}  resets={nres}", flush=True)
+        print(f"  [oritta] step {self.step:>6d}  acc={acc:.4f}({self._run_total})  resets={nres}", flush=True)
 
     def note_correct(self, correct: bool) -> None:
         self._run_total += 1
         self._run_correct += int(correct)
-        self._acc_window.append(int(correct))
 
     def reset_running_acc(self) -> None:
         self._run_correct = self._run_total = 0
-        self._acc_window.clear()
 
     def close(self) -> None:
         if self._hook is not None:
